@@ -5,18 +5,6 @@
  * but only users with admin privileges can read, update, or delete them. Admin privileges are determined by the existence
  * of a document in the `roles_admin` collection. This system also protects Storage buckets, where applicants can upload to dedicated directories
  * and admins can read.
- *
- * @dataStructure The Firestore data is organized into three main collections:
- *   - `/chefApplications/{chefApplicationId}`: Stores the application data submitted by potential home chefs.
- *   - `/roles_admin/{userId}`:  Documents in this collection indicate admin status for a given user. The document itself contains no data.
- *   - `/adminTasks/{adminTaskId}`: Stores administrative tasks related to chef applications, such as review assignments.
- *
- * @keySecurityDecisions
- *   - **Public Application Creation**:  Anyone can create a document in the `chefApplications` collection.
- *   - **Admin-Only Access**: Read, update, and delete access to chef applications and admin tasks is restricted to users with admin privileges.
- *   - **No User Listing**: The rules do not allow listing of user documents in `/roles_admin`.
- *   - **Admin Identification**: Admin status is determined by the existence of a document in `/roles_admin/{userId}`.
- *   - **Authorization Independence**:  The rules avoid `get()` calls to external documents for authorization checks. Admin status is checked directly via the existence of a `/roles_admin/{userId}` document.
  */
 rules_version = '2';
 
@@ -96,9 +84,10 @@ service cloud.firestore {
 
 service firebase.storage {
   match /b/{bucket}/o {
+    // Allow writes if the user is authenticated (including anonymous users)
     match /chef-applications/{uid}/{allPaths=**} {
       allow write: if request.auth != null && request.auth.uid == uid;
-      allow read: if false;
+      allow read: if false; // Deny reads from client-side for security
     }
   }
 }

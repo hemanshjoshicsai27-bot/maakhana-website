@@ -36,9 +36,14 @@ export function FileUploader({ onUpload, storagePath, fileName, isMultiple = fal
     let currentUser = auth.currentUser;
 
     try {
+      // Sign in anonymously if the user is not authenticated
       if (!currentUser) {
         const userCredential = await signInAnonymously(auth);
         currentUser = userCredential.user;
+        toast({
+          title: 'Authenticated',
+          description: 'Secure connection established for upload.',
+        });
       }
 
       if (!currentUser) {

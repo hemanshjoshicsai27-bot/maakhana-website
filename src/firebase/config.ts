@@ -5,5 +5,6 @@ export const firebaseConfig = {
   "authDomain": "studio-5388780265-f6b75.firebaseapp.com",
   "measurementId": "",
   "messagingSenderId": "246418351368",
-  "storageBucket": "studio-5388780265-f6b75.appspot.com"
+  "storageBucket": "studio-5388780265-f6b75.appspot.com",
+  "databaseURL": "https://studio-5388780265-f6b75-default-rtdb.firebaseio.com"
 };
