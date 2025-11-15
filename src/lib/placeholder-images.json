@@ -1,3 +1,112 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "A mother smiling while cooking in a sunlit kitchen.",
+      "imageUrl": "https://images.unsplash.com/photo-1568236645308-b332c0acb6db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb3RoZXIlMjBjb29raW5nfGVufDB8fHx8MTc2MzE5MjQ3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mother cooking"
+    },
+    {
+      "id": "hero-2",
+      "description": "Close up of hands kneading dough.",
+      "imageUrl": "https://images.unsplash.com/photo-1635433872398-32b2fd3070b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxrbmVhZGluZyUyMGRvdWdofGVufDB8fHx8MTc2MzE0NjUyOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kneading dough"
+    },
+    {
+      "id": "hero-3",
+      "description": "A woman carefully adding spices to a pot.",
+      "imageUrl": "https://images.unsplash.com/photo-1721934081798-34c4488fdd12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhZGRpbmclMjBzcGljZXN8ZW58MHx8fHwxNzYzMTkyNDc2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "adding spices"
+    },
+    {
+      "id": "student-meals",
+      "description": "A young student happily eating a meal while studying.",
+      "imageUrl": "https://images.unsplash.com/photo-1755509464087-a71e0b2e38d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdHVkZW50JTIwZWF0aW5nfGVufDB8fHx8MTc2MzE5MjQ3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student eating"
+    },
+    {
+      "id": "elderly-meals",
+      "description": "An elderly person enjoying a simple, nutritious meal.",
+      "imageUrl": "https://images.unsplash.com/photo-1602528841868-6f1fec05fee3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxlbGRlcmx5JTIwZWF0aW5nfGVufDB8fHx8MTc2MzE5MjQ3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "elderly eating"
+    },
+    {
+      "id": "corporate-meals",
+      "description": "A professional enjoying a healthy lunch at their desk.",
+      "imageUrl": "https://images.unsplash.com/photo-1610389372538-90980c897cd3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxvZmZpY2UlMjBsdW5jaHxlbnwwfHx8fDE3NjMxOTI0NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "office lunch"
+    },
+    {
+      "id": "special-thali",
+      "description": "A vibrant and elaborate special thali.",
+      "imageUrl": "https://images.unsplash.com/photo-1711153419402-336ee48f2138?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjB0aGFsaXxlbnwwfHx8fDE3NjMxOTI0NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indian thali"
+    },
+    {
+      "id": "classical-comfort-thali",
+      "description": "A traditional and comforting thali.",
+      "imageUrl": "https://images.unsplash.com/photo-1639150362147-00e4cee6b3f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxob21lJTIwZm9vZHxlbnwwfHx8fDE3NjMxOTI0NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "home food"
+    },
+    {
+      "id": "gentle-thali",
+      "description": "A light and healthy thali, easy on the stomach.",
+      "imageUrl": "https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxoZWFsdGh5JTIwZm9vZHxlbnwwfHx8fDE3NjMxMzgzOTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "healthy food"
+    },
+    {
+      "id": "rice-combo",
+      "description": "A satisfying rice combo meal.",
+      "imageUrl": "https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxyaWNlJTIwYm93bHxlbnwwfHx8fDE3NjMxOTI0NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rice bowl"
+    },
+    {
+      "id": "mini-meals",
+      "description": "A smaller, compact mini meal.",
+      "imageUrl": "https://images.unsplash.com/photo-1662043591509-25e91fc3e2a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c21hbGwlMjBtZWFsfGVufDB8fHx8MTc2MzE5MjQ3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "small meal"
+    },
+    {
+      "id": "review-1",
+      "description": "A picture of a delivered thali from a customer.",
+      "imageUrl": "https://images.unsplash.com/photo-1615485737627-627006ab6920?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmb29kJTIwcGFja2FnZXxlbnwwfHx8fDE3NjMxOTI0NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food package"
+    },
+    {
+      "id": "review-2",
+      "description": "Another customer photo of their meal.",
+      "imageUrl": "https://images.unsplash.com/photo-1558689509-900d3d3cc727?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxsdW5jaCUyMGJveHxlbnwwfHx8fDE3NjMxMTQxMzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lunch box"
+    },
+    {
+      "id": "review-3",
+      "description": "A happy customer's meal setup.",
+      "imageUrl": "https://images.unsplash.com/photo-1666819691716-827f78d892f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtZWFsJTIwcHJlcHxlbnwwfHx8fDE3NjMxNDY1MzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "meal prep"
+    },
+    {
+      "id": "jaipur-map",
+      "description": "A soft, stylized map of Jaipur.",
+      "imageUrl": "https://images.unsplash.com/photo-1717700299581-c2fc3fad4ee8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjaXR5JTIwbWFwfGVufDB8fHx8MTc2MzE3ODI1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city map"
+    },
+    {
+      "id": "student-hero",
+      "description": "A group of students enjoying a meal together.",
+      "imageUrl": "https://images.unsplash.com/photo-1759997956854-9f11ab0f38b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdHVkZW50cyUyMGVhdGluZ3xlbnwwfHx8fDE3NjMxOTI0NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "students eating"
+    },
+    {
+      "id": "elderly-hero",
+      "description": "An elderly couple sharing a laugh over a meal.",
+      "imageUrl": "https://images.unsplash.com/photo-1710186012216-9b2cf2a800bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzZW5pb3JzJTIwZWF0aW5nfGVufDB8fHx8MTc2MzE5MjQ3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "seniors eating"
+    },
+    {
+      "id": "corporate-hero",
+      "description": "Office colleagues having lunch in a break room.",
+      "imageUrl": "https://images.unsplash.com/photo-1583331030528-5ae1c7fb81ee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxvZmZpY2UlMjBsdW5jaHxlbnwwfHx8fDE3NjMxOTI0NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "office lunch"
+    }
+  ]
 }
