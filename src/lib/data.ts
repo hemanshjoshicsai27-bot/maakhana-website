@@ -5,7 +5,7 @@ export const navLinks = [
 ];
 
 export const heroHeadlines = [
-  'A meal from Maa, delivered to your table.',
+  'From Maa’s hands to your table — Maakhana.',
   'Because nothing feels like Maa’s cooking.',
   'Homely food. Real ingredients. Made by loving hands.',
 ];
@@ -105,8 +105,8 @@ export const footerLinks = [
   { name: 'Student Meals', href: '/student' },
   { name: 'Corporate', href: '/corporate' },
   { name: 'Elderly', href: '/elderly' },
-  { name: 'Contact', href: 'tel:123-456-7890' },
-  { name: 'WhatsApp', href: 'https://wa.me/1234567890' },
+  { name: 'Contact', href: 'tel:+917976801537' },
+  { name: 'WhatsApp', href: 'https://wa.me/917976801537' },
 ];
 
 export const coupons = [
@@ -147,3 +147,5 @@ export const addOns = [
   { id: 'extra-rice', label: 'Extra Rice', price: 30 },
   { id: 'raita', label: 'Raita', price: 25 },
 ];
+
+    

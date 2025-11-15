@@ -6,6 +6,9 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { stats } from '@/lib/data';
 import { Card, CardContent } from '@/components/ui/card';
 import { HeartHandshake, Utensils, Truck, Users } from 'lucide-react';
+import { JaipurMap } from '@/components/icons';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 // Animation Variants
 const fadeIn = {
@@ -155,35 +158,42 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Section C: Our Impact */}
-      <section className="bg-secondary/30 py-20 md:py-28">
-          <div className="container">
-              <div className="text-center">
-                  <h2 className="font-headline text-3xl font-bold md:text-4xl">Our Impact So Far</h2>
-                  <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-                      Spreading homely happiness, one meal at a time.
-                  </p>
-              </div>
-              <motion.div 
-                className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-4"
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-              >
-                  {stats.map((stat, index) => (
-                      <motion.div key={stat.label} variants={slideUp}>
-                          <Card className="h-full text-center">
-                              <CardContent className="flex flex-col items-center justify-center p-6">
-                                  <p className="font-headline text-4xl font-bold text-primary">{stat.value}</p>
-                                  <p className="mt-2 text-sm font-medium text-muted-foreground">{stat.label}</p>
-                              </CardContent>
-                          </Card>
-                      </motion.div>
-                  ))}
-              </motion.div>
-          </div>
-      </section>
+       {/* Spreading Homely Happiness Section */}
+      <section className="bg-secondary/30 py-16 sm:py-24">
+        <div className="container">
+            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="space-y-6">
+                <h2 className="font-headline text-3xl font-bold sm:text-4xl">
+                Spreading Homely Happiness
+                </h2>
+                <p className="text-muted-foreground">
+                We started with a simple mission: to deliver the warmth of a
+                mother&apos;s cooking to every doorstep. Today, our community of home chefs is
+                the heart of our service, nourishing thousands across Jaipur.
+                </p>
+                <div className="grid grid-cols-2 gap-6">
+                {stats.map((stat) => (
+                    <div key={stat.label} className="rounded-lg bg-background p-4 shadow-sm">
+                    <p className="font-headline text-3xl font-bold text-primary">
+                        {stat.value}
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-muted-foreground">
+                        {stat.label}
+                    </p>
+                    </div>
+                ))}
+                </div>
+                 <Button asChild>
+                    <Link href="/become-chef">Join Our Chef Community</Link>
+                </Button>
+            </div>
+            <div className="flex items-center justify-center">
+                <JaipurMap className="w-full max-w-md" />
+            </div>
+            </div>
+        </div>
+        </section>
+
 
       {/* Section D: Our Vision */}
       <section className="py-20 md:py-28">
@@ -282,3 +292,5 @@ export default function AboutPage() {
     </div>
   );
 }
+
+    

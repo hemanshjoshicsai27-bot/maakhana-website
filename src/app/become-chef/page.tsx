@@ -51,7 +51,7 @@ export default function BecomeChefPage() {
       >
         <div className="container z-10">
           <motion.h1 className="font-headline text-4xl font-bold md:text-6xl text-amber-900" variants={fadeIn(0.2)}>
-            Become a Maakhana
+            Become a Home Chef
           </motion.h1>
           <motion.p className="mt-4 max-w-2xl mx-auto text-lg text-amber-800/80 md:text-xl" variants={fadeIn(0.4)}>
             Turn your loving meals into an income. Simple. Safe. Supported.
@@ -184,7 +184,7 @@ export default function BecomeChefPage() {
                 viewport={{once: true}}
               >
                 <Button asChild size="lg" variant="secondary" className="mt-8">
-                  <Link href="https://wa.me/1234567890">WhatsApp us anytime</Link>
+                  <Link href="https://wa.me/917976801537" target="_blank">WhatsApp us anytime</Link>
                 </Button>
               </motion.div>
           </div>
@@ -192,3 +192,5 @@ export default function BecomeChefPage() {
     </div>
   );
 }
+
+    

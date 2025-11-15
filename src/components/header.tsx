@@ -13,6 +13,7 @@ import {
 import { Menu, Phone } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useEffect, useState } from 'react';
+import { Skeleton } from './ui/skeleton';
 
 export default function Header() {
   const isMobile = useIsMobile();
@@ -59,7 +60,7 @@ function DesktopNav() {
             href="/become-chef"
             className="font-medium text-muted-foreground transition-colors hover:text-primary"
           >
-            Become a Maakhana
+            Become a Home Chef
         </Link>
       </nav>
       <Button asChild>
@@ -100,13 +101,13 @@ function MobileNav() {
               className="text-lg font-medium text-muted-foreground transition-colors hover:text-primary"
               onClick={() => setOpen(false)}
             >
-              Become a Maakhana
+              Become a Home Chef
             </Link>
           <Button size="lg" className="mt-4" asChild>
             <Link href="/#subscriptions" onClick={() => setOpen(false)}>Subscribe Now</Link>
           </Button>
           <Button size="lg" variant="outline" className="mt-2" asChild>
-            <Link href="tel:123-456-7890">
+            <Link href="tel:+917976801537">
               <Phone className="mr-2 h-4 w-4" />
               Contact Us
             </Link>
@@ -132,3 +133,5 @@ function SkeletonHeader() {
     </>
   );
 }
+
+    

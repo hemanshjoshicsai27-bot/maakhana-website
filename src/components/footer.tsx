@@ -36,20 +36,20 @@ export default function Footer() {
               Company
             </h3>
             <ul className="space-y-3">
+               <li>
+                <Link
+                  href="/about"
+                  className="text-muted-foreground transition-colors hover:text-primary"
+                >
+                  About Us
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/#impact"
                   className="text-muted-foreground transition-colors hover:text-primary"
                 >
                   Our Impact
-                </Link>
-              </li>
-               <li>
-                <Link
-                  href="/#about"
-                  className="text-muted-foreground transition-colors hover:text-primary"
-                >
-                  About Us
                 </Link>
               </li>
             </ul>
@@ -64,6 +64,7 @@ export default function Footer() {
                   <Link
                     href={link.href}
                     className="text-muted-foreground transition-colors hover:text-primary"
+                    target={link.name === 'WhatsApp' ? '_blank' : undefined}
                   >
                     {link.name}
                   </Link>
@@ -76,3 +77,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+    
