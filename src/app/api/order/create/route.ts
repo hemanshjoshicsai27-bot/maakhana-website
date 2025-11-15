@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { getFirestore, collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { getDatabase, ref, push, serverTimestamp, set } from 'firebase/database';
 import { app } from '@/lib/firebase'; // Import the initialized app
 
-const db = getFirestore(app);
+const db = getDatabase(app);
 
 export async function POST(request: Request) {
   try {
@@ -19,13 +19,15 @@ export async function POST(request: Request) {
       createdAt: serverTimestamp(),
     };
 
-    const docRef = await addDoc(collection(db, 'orders'), orderData);
+    const ordersRef = ref(db, 'orders');
+    const newOrderRef = push(ordersRef);
+    await set(newOrderRef, orderData);
 
     return NextResponse.json(
       {
         success: true,
         message: 'Order placed successfully!',
-        orderId: docRef.id,
+        orderId: newOrderRef.key,
       },
       { status: 201 }
     );
