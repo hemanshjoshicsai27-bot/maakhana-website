@@ -13,7 +13,7 @@ import {Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle} f
 import {Form, FormControl, FormField, FormItem, FormLabel, FormMessage} from '@/components/ui/form';
 import {RadioGroup, RadioGroupItem} from '@/components/ui/radio-group';
 import {Input} from '@/components/ui/input';
-import {Checkbox} from '@/components/ui/checkbox';
+import {Checkbox}from '@/components/ui/checkbox';
 import {useToast} from '@/hooks/use-toast';
 import {IndianRupee, Loader2} from 'lucide-react';
 import {Separator} from '@/components/ui/separator';
@@ -66,15 +66,26 @@ export default function ThaliDetailPage() {
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
           thaliId: thali?.id,
+          thaliName: thali?.name,
           ...values,
         }),
       });
+      
+      const result = await response.json();
 
-      if (!response.ok) {
-        throw new Error('Something went wrong. Please try again.');
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Something went wrong. Please try again.');
       }
 
-      router.push('/order/success');
+      const queryParams = new URLSearchParams({
+          orderId: result.orderId,
+          customerName: 'Valued Customer',
+          thaliDetails: thali?.name || 'Your Thali',
+          deliverySlot: values.deliveryTime
+      });
+
+      router.push(`/confirmation?${queryParams.toString()}`);
+
     } catch (error: any) {
       toast({
         variant: 'destructive',

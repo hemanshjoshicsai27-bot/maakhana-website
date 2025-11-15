@@ -1,6 +1,6 @@
-import { initializeApp } from "firebase/app";
+import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
-import { getDatabase } from "firebase/database";
+import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
@@ -14,8 +14,10 @@ const firebaseConfig = {
   measurementId: "G-7WPS87F31L"
 };
 
-const app = initializeApp(firebaseConfig);
+// Initialize Firebase
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
+export const db = getFirestore(app);
 export const auth = getAuth(app);
-export const db = getDatabase(app);
 export const storage = getStorage(app);
+export { app };

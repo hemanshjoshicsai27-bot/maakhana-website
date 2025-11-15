@@ -1,31 +1,39 @@
-import {NextResponse} from 'next/server';
+import { NextResponse } from 'next/server';
+import { getFirestore, collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { app } from '@/lib/firebase'; // Import the initialized app
 
-// This is a mock API endpoint.
-// In a real application, you would save the order to a database.
+const db = getFirestore(app);
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    // You can add validation here.
-    console.log('Order received:', body);
+    // Basic validation
+    if (!body.thaliId || !body.phone || !body.address) {
+      return NextResponse.json({ success: false, message: 'Missing required fields.' }, { status: 400 });
+    }
 
-    // Simulate a delay to mimic a real API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    const orderData = {
+      ...body,
+      status: 'placed',
+      createdAt: serverTimestamp(),
+    };
 
-    // Return a success response
+    const docRef = await addDoc(collection(db, 'orders'), orderData);
+
     return NextResponse.json(
       {
         success: true,
         message: 'Order placed successfully!',
-        orderId: `MKN-${Date.now()}`,
+        orderId: docRef.id,
       },
-      {status: 201}
+      { status: 201 }
     );
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error creating order:', error);
     return NextResponse.json(
-      {success: false, message: 'Failed to place order.'},
-      {status: 500}
+      { success: false, message: 'Failed to place order.', error: error.message },
+      { status: 500 }
     );
   }
 }
