@@ -1,24 +1,37 @@
-import { NextResponse } from 'next/server';
-import { rtdb } from '@/lib/firebase';
-import { ref, push, set, serverTimestamp } from 'firebase/database';
+"use server";
+
+import { db } from "@/lib/firebase";
+import { ref, push, set } from "firebase/database";
 
 export async function POST(req: Request) {
   try {
-    const data = await req.json();
+    const bodyText = await req.text();
+    const data = JSON.parse(bodyText);
 
-    const orderRef = ref(rtdb, 'orders');
+    if (!data) {
+      return Response.json(
+        { error: "Invalid request body" },
+        { status: 400 }
+      );
+    }
+
+    const orderRef = ref(db, "orders");
     const newOrderRef = push(orderRef);
 
     await set(newOrderRef, {
       ...data,
-      createdAt: serverTimestamp(),
+      createdAt: Date.now(),
     });
-    
-    const orderId = newOrderRef.key;
 
-    return NextResponse.json({ success: true, orderId: orderId }, { status: 201 });
+    return Response.json(
+      { success: true, message: "Order stored successfully" },
+      { status: 200 }
+    );
   } catch (error: any) {
-    console.error('Error creating order:', error);
-    return NextResponse.json({ success: false, message: 'An internal server error occurred.', error: error.message }, { status: 500 });
+    console.error("ORDER API ERROR:", error);
+    return Response.json(
+      { success: false, error: error.message },
+      { status: 500 }
+    );
   }
 }
