@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useInView, useAnimate } from 'framer-motion';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { stats } from '@/lib/data';
@@ -9,6 +9,7 @@ import { HeartHandshake, Utensils, Truck, Users } from 'lucide-react';
 import { JaipurMap } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { useEffect, useRef } from 'react';
 
 // Animation Variants
 const fadeIn = {
@@ -45,6 +46,27 @@ const valueCardVariants = {
   rest: { scale: 1, boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.1)' },
   hover: { scale: 1.05, boxShadow: '0px 10px 15px rgba(0, 0, 0, 0.1)' },
 };
+
+function AnimatedCounter({ to, suffix }: { to: number; suffix: string }) {
+    const [scope, animate] = useAnimate();
+    const isInView = useInView(scope, { once: true, margin: "-50px" });
+  
+    useEffect(() => {
+      if (isInView) {
+        animate(0, to, {
+          duration: 2,
+          onUpdate: (latest) => {
+            if (scope.current) {
+              scope.current.textContent = `${Math.round(latest).toLocaleString()}${suffix}`;
+            }
+          },
+        });
+      }
+    }, [isInView, to, suffix, scope, animate]);
+  
+    return <span ref={scope}>0{suffix}</span>;
+}
+
 
 export default function AboutPage() {
   const heroImage = PlaceHolderImages.find((img) => img.id === 'about-hero');
@@ -175,7 +197,11 @@ export default function AboutPage() {
                 {stats.map((stat) => (
                     <div key={stat.label} className="rounded-lg bg-background p-4 shadow-sm">
                     <p className="font-headline text-3xl font-bold text-primary">
-                        {stat.value}
+                        {stat.label === 'Meals Delivered' ? (
+                            <AnimatedCounter to={30000} suffix="+" />
+                        ) : (
+                            stat.value
+                        )}
                     </p>
                     <p className="mt-1 text-sm font-medium text-muted-foreground">
                         {stat.label}
@@ -292,3 +318,5 @@ export default function AboutPage() {
     </div>
   );
 }
+
+    
