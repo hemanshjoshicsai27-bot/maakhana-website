@@ -1,41 +1,24 @@
 import { NextResponse } from 'next/server';
-import { getDatabase, ref, push, serverTimestamp, set } from 'firebase/database';
-import { app } from '@/lib/firebase'; // Import the initialized app
+import { rtdb } from '@/lib/firebase';
+import { ref, push, set, serverTimestamp } from 'firebase/database';
 
-const db = getDatabase(app);
-
-export async function POST(request: Request) {
+export async function POST(req: Request) {
   try {
-    const body = await request.json();
+    const data = await req.json();
 
-    // Basic validation
-    if (!body.thaliId || !body.phone || !body.address) {
-      return NextResponse.json({ success: false, message: 'Missing required fields.' }, { status: 400 });
-    }
+    const orderRef = ref(rtdb, 'orders');
+    const newOrderRef = push(orderRef);
 
-    const orderData = {
-      ...body,
-      status: 'placed',
+    await set(newOrderRef, {
+      ...data,
       createdAt: serverTimestamp(),
-    };
+    });
+    
+    const orderId = newOrderRef.key;
 
-    const ordersRef = ref(db, 'orders');
-    const newOrderRef = push(ordersRef);
-    await set(newOrderRef, orderData);
-
-    return NextResponse.json(
-      {
-        success: true,
-        message: 'Order placed successfully!',
-        orderId: newOrderRef.key,
-      },
-      { status: 201 }
-    );
+    return NextResponse.json({ success: true, orderId: orderId }, { status: 201 });
   } catch (error: any) {
     console.error('Error creating order:', error);
-    return NextResponse.json(
-      { success: false, message: 'Failed to place order.', error: error.message },
-      { status: 500 }
-    );
+    return NextResponse.json({ success: false, message: 'An internal server error occurred.', error: error.message }, { status: 500 });
   }
 }
