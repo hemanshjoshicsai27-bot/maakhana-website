@@ -54,12 +54,12 @@ export default function HeroSection() {
           </p>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Button size="lg" asChild>
-              <Link href="#subscriptions">
+              <Link href="/#subscriptions">
                 Explore Meals <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
-            <Button size="lg" variant="secondary">
-              Subscribe Now
+            <Button size="lg" variant="secondary" asChild>
+              <Link href="/#subscriptions">Subscribe Now</Link>
             </Button>
           </div>
         </div>

@@ -22,7 +22,7 @@ function OrderPageComponent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [selectedAddOns, setSelectedAddOns] = useState<typeof addOns>([]);
+  const [selectedAddOns, setSelectedAddOns] = useState<(typeof addOns[0])[]>([]);
   const [couponCode, setCouponCode] = useState('');
   const [discount, setDiscount] = useState(0);
 
@@ -51,9 +51,11 @@ function OrderPageComponent() {
 
   const handlePlaceOrder = () => {
     const allParams = Object.fromEntries(searchParams.entries());
+    const thaliDetails = [thaliName, ...selectedAddOns.map(a => a.label)].join(', ');
+    
     const params = new URLSearchParams({
       ...allParams,
-      thaliDetails: `${thaliName} + ${selectedAddOns.map(a => a.label).join(', ')}`,
+      thaliDetails: thaliDetails,
     });
     router.push(`/confirmation?${params.toString()}`);
   };

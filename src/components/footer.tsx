@@ -22,7 +22,7 @@ export default function Footer() {
               Our Meals
             </h3>
             <ul className="space-y-3">
-              {footerLinks.slice(1, 4).map((link) => (
+              {footerLinks.filter(link => ['Student Meals', 'Corporate', 'Elderly'].includes(link.name)).map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
@@ -41,18 +41,18 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <Link
-                  href="#"
-                  className="text-muted-foreground transition-colors hover:text-primary"
-                >
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#"
+                  href="/#impact"
                   className="text-muted-foreground transition-colors hover:text-primary"
                 >
                   Our Impact
+                </Link>
+              </li>
+               <li>
+                <Link
+                  href="/#about"
+                  className="text-muted-foreground transition-colors hover:text-primary"
+                >
+                  About Us
                 </Link>
               </li>
             </ul>
@@ -62,7 +62,7 @@ export default function Footer() {
               Get in Touch
             </h3>
             <ul className="space-y-3">
-              {footerLinks.slice(4).map((link) => (
+               {footerLinks.filter(link => ['Contact', 'WhatsApp'].includes(link.name)).map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}

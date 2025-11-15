@@ -63,7 +63,9 @@ function DesktopNav() {
           </Link>
         ))}
       </nav>
-      <Button>Subscribe Now</Button>
+      <Button asChild>
+        <Link href="/#subscriptions">Subscribe Now</Link>
+      </Button>
     </div>
   );
 }
@@ -100,10 +102,14 @@ function MobileNav() {
               {link.name}
             </Link>
           ))}
-          <Button size="lg" className="mt-4">Subscribe Now</Button>
-          <Button size="lg" variant="outline" className="mt-2">
-            <Phone className="mr-2 h-4 w-4" />
-            Contact Us
+          <Button size="lg" className="mt-4" asChild>
+            <Link href="/#subscriptions" onClick={() => setOpen(false)}>Subscribe Now</Link>
+          </Button>
+          <Button size="lg" variant="outline" className="mt-2" asChild>
+            <Link href="tel:123-456-7890">
+              <Phone className="mr-2 h-4 w-4" />
+              Contact Us
+            </Link>
           </Button>
         </div>
       </SheetContent>

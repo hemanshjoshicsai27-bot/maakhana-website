@@ -100,8 +100,8 @@ export const footerLinks = [
   { name: 'Student Meals', href: '/student' },
   { name: 'Corporate', href: '/corporate' },
   { name: 'Elderly', href: '/elderly' },
-  { name: 'Contact', href: '#' },
-  { name: 'WhatsApp', href: '#' },
+  { name: 'Contact', href: 'tel:123-456-7890' },
+  { name: 'WhatsApp', href: 'https://wa.me/1234567890' },
 ];
 
 export const coupons = [
