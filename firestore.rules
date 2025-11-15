@@ -1,0 +1,94 @@
+/**
+ * @file Firebase Security Rules for the "Become a Maakhana" Home-Chef Onboarding System.
+ *
+ * @corePhilosophy This ruleset enforces a role-based access control system where anyone can create a chef application,
+ * but only users with admin privileges can read, update, or delete them. Admin privileges are determined by the existence
+ * of a document in the `roles_admin` collection. This system also protects Storage buckets, where applicants can upload to dedicated directories
+ * and admins can read.
+ *
+ * @dataStructure The Firestore data is organized into three main collections:
+ *   - `/chefApplications/{chefApplicationId}`: Stores the application data submitted by potential home chefs.
+ *   - `/roles_admin/{userId}`:  Documents in this collection indicate admin status for a given user. The document itself contains no data.
+ *   - `/adminTasks/{adminTaskId}`: Stores administrative tasks related to chef applications, such as review assignments.
+ *
+ * @keySecurityDecisions
+ *   - **Public Application Creation**:  Anyone can create a document in the `chefApplications` collection.
+ *   - **Admin-Only Access**: Read, update, and delete access to chef applications and admin tasks is restricted to users with admin privileges.
+ *   - **No User Listing**: The rules do not allow listing of user documents in `/roles_admin`.
+ *   - **Admin Identification**: Admin status is determined by the existence of a document in `/roles_admin/{userId}`.
+ *   - **Authorization Independence**:  The rules avoid `get()` calls to external documents for authorization checks. Admin status is checked directly via the existence of a `/roles_admin/{userId}` document.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Manages access to chef application documents. Anyone can create an application; only admins can read, update, or delete.
+     * @path /chefApplications/{chefApplicationId}
+     * @allow (create) - Any signed-in user can create a chef application.
+     * @allow (get, list, update, delete) - Only admins can perform these operations.
+     * @deny (get, list, update, delete) - Non-admin users cannot perform these operations.
+     * @principle Allows public application submissions and restricts management to admins.
+     */
+    match /chefApplications/{chefApplicationId} {
+      allow create: if isSignedIn();
+      allow get: if isAdmin();
+      allow list: if isAdmin();
+      allow update: if isAdmin() && resource != null;
+      allow delete: if isAdmin() && resource != null;
+    }
+
+    /**
+     * @description Manages access to admin role documents. Admins are identified by the existence of a document with their user ID.
+     * @path /roles_admin/{userId}
+     * @allow (create) - No one should be able to directly create admin role documents through client-side rules. Admin role creation should be handled via backend functions.
+     * @allow (get) - Only admins can check for other admins.
+     * @allow (list) - No listing allowed, to prevent discovery of admin accounts.
+     * @allow (update) - Admin document should not be directly updatable.
+     * @allow (delete) - Admin document should not be directly deletable.
+     * @principle Role-based access control with admin status determined by document existence.
+     */
+    match /roles_admin/{userId} {
+      allow create: if false;
+      allow get: if isAdmin();
+      allow list: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Manages access to admin task documents. Only admins can read, update, or delete admin tasks.
+     * @path /adminTasks/{adminTaskId}
+     * @allow (create) - Only admins can create admin task documents.
+     * @allow (get, list, update, delete) - Only admins can perform these operations.
+     * @deny (get, list, update, delete) - Non-admin users cannot perform these operations.
+     * @principle Restricts admin task management to admins.
+     */
+    match /adminTasks/{adminTaskId} {
+      allow create: if isAdmin();
+      allow get: if isAdmin();
+      allow list: if isAdmin();
+      allow update: if isAdmin() && resource != null;
+      allow delete: if isAdmin() && resource != null;
+    }
+
+    // --- Helper Functions ---
+
+    /**
+     * @description Checks if the user is signed in.
+     * @return true if the user is authenticated, false otherwise.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the user is an admin.
+     *              Admin status is determined by the existence of a document in the /roles_admin/{userId} collection.
+     * @return true if the user is an admin, false otherwise.
+     */
+    function isAdmin() {
+      return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+  }
+}

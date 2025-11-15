@@ -1,0 +1,244 @@
+{
+  "entities": {
+    "ChefApplication": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ChefApplication",
+      "type": "object",
+      "description": "Represents an application from a home chef to join Maakhana.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the chef application."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "The full name of the applicant."
+        },
+        "age": {
+          "type": "number",
+          "description": "The age of the applicant."
+        },
+        "phone": {
+          "type": "string",
+          "description": "The phone number of the applicant."
+        },
+        "alternatePhone": {
+          "type": "string",
+          "description": "The alternate phone number of the applicant (optional)."
+        },
+        "address": {
+          "type": "string",
+          "description": "The full address of the applicant."
+        },
+        "pin": {
+          "type": "string",
+          "description": "The pin code of the applicant's address."
+        },
+        "city": {
+          "type": "string",
+          "description": "The city of the applicant's address."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "description": "The preferred language of the applicant (Hindi/English)."
+        },
+        "kitchenType": {
+          "type": "string",
+          "description": "The type of kitchen (home dedicated / shared)."
+        },
+        "cookingExperience": {
+          "type": "number",
+          "description": "Years of cooking experience."
+        },
+        "cuisineSpecialties": {
+          "type": "array",
+          "description": "An array of cuisine specialties.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dailyCapacity": {
+          "type": "number",
+          "description": "Daily capacity (meals/day)."
+        },
+        "availability": {
+          "type": "array",
+          "description": "Preferred time slots (lunch/dinner).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hasFoodHygieneCertificate": {
+          "type": "boolean",
+          "description": "Indicates if the applicant has a food hygiene certificate."
+        },
+        "documents": {
+          "type": "string",
+          "description": "Urls of all uploaded documents (selfie, idFront, idBack, kitchenPhotos)."
+        },
+        "selfieUrl": {
+          "type": "string",
+          "description": "URL of the selfie photo uploaded."
+        },
+        "idUrlFront": {
+          "type": "string",
+          "description": "URL of the front of the government ID."
+        },
+        "idUrlBack": {
+          "type": "string",
+          "description": "URL of the back of the government ID."
+        },
+        "kitchenPhotos": {
+          "type": "array",
+          "description": "URLs of the kitchen photos.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the application (pending, verified, rejected, needs_info)."
+        },
+        "appliedAt": {
+          "type": "string",
+          "description": "Timestamp of when the application was submitted.",
+          "format": "date-time"
+        },
+        "review": {
+          "type": "string",
+          "description": "The review details of a home-chef application."
+        },
+        "score": {
+          "type": "number",
+          "description": "The overall score of the review."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Review notes by the admin."
+        },
+        "reviewedBy": {
+          "type": "string",
+          "description": "The admin user ID who reviewed the application."
+        },
+        "reviewedAt": {
+          "type": "string",
+          "description": "Timestamp of when the application was reviewed.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "fullName",
+        "age",
+        "phone",
+        "address",
+        "pin",
+        "city",
+        "kitchenType",
+        "cookingExperience",
+        "cuisineSpecialties",
+        "dailyCapacity",
+        "availability",
+        "hasFoodHygieneCertificate",
+        "documents",
+        "status",
+        "appliedAt"
+      ]
+    },
+    "AdminTask": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AdminTask",
+      "type": "object",
+      "description": "Represents an administrative task, such as reviewing a chef application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the admin task."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of admin task (e.g., 'review_chef_application')."
+        },
+        "chefApplicationId": {
+          "type": "string",
+          "description": "Reference to ChefApplication. (Relationship: AdminTask 1:1 ChefApplication)"
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the admin task (e.g., 'pending', 'completed')."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp of when the admin task was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "chefApplicationId",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/chefApplications/{chefApplicationId}",
+        "definition": {
+          "entityName": "ChefApplication",
+          "schema": {
+            "$ref": "#/backend/entities/ChefApplication"
+          },
+          "description": "Stores chef applications. Anyone can create an application. Admins can read and update applications.",
+          "params": [
+            {
+              "name": "chefApplicationId",
+              "description": "The unique identifier for the chef application."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "AdminRole",
+          "schema": {
+            "$ref": "#/backend/entities/AdminRole"
+          },
+          "description": "Indicates admin status. Existence of a document grants admin privileges. No data is stored in the document itself.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user (from Firebase Auth)."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/adminTasks/{adminTaskId}",
+        "definition": {
+          "entityName": "AdminTask",
+          "schema": {
+            "$ref": "#/backend/entities/AdminTask"
+          },
+          "description": "Stores administrative tasks, such as reviewing chef applications. Includes the chefApplicationId to link to the relevant application.",
+          "params": [
+            {
+              "name": "adminTaskId",
+              "description": "The unique identifier for the admin task."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the \"Become a Maakhana\" home-chef onboarding system. It prioritizes authorization independence by avoiding hierarchical `get()` calls in security rules.  The structure segregates data based on access needs to simplify security rules (homogeneous security posture). It uses consistent patterns for authorization, specifically path-based ownership where appropriate and global roles based on document existence.\n\n`chefApplications` collection allows anyone to create a chef application, which simplifies the application process. Admin roles are managed via the `roles_admin` collection, allowing for role-based access control without relying on custom claims or complex rule logic.\n\n`adminTasks` are used for admin management and tracking of tasks. It maintains a 1:1 relationship to `chefApplication` through denormalization of the `chefApplicationId` attribute.\n\n**Authorization Independence:** No `get()` calls are needed within the security rules, as admin status is determined by the existence of a document in the `roles_admin` collection.\n\n**QAPs (Rules are not Filters):**\n*   The structure enables secure `list` operations for `chefApplications` by admins, because no filtering is required in the rules, the rules simply check admin status.\n*   Segregation of admin role data into the `/roles_admin` collection simplifies and secures access control."
+  }
+}
