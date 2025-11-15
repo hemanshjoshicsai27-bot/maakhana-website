@@ -2,6 +2,7 @@
 import { useState, useRef } from 'react';
 import { useAuth } from '@/firebase';
 import { getStorage, ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
+import { getAuth, signInAnonymously } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -25,54 +26,71 @@ export function FileUploader({ onUpload, storagePath, fileName, isMultiple = fal
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (file && user) {
+    if (file) {
       uploadFile(file);
-    } else if (!user) {
-        toast({
-            variant: 'destructive',
-            title: 'Authentication Error',
-            description: 'You must be signed in to upload files.',
-        });
     }
   };
 
-  const uploadFile = (file: File) => {
-    const storage = getStorage();
-    const finalPath = storagePath.replace('{uid}', user!.uid);
-    const finalFileName = isMultiple ? `${Date.now()}_${fileName}` : fileName;
-    const storageRef = ref(storage, `${finalPath}/${finalFileName}`);
+  const uploadFile = async (file: File) => {
+    const auth = getAuth();
+    let currentUser = auth.currentUser;
 
-    const uploadTask = uploadBytesResumable(storageRef, file);
-
-    setUploading(true);
-    setFileUrl(null);
-
-    uploadTask.on(
-      'state_changed',
-      (snapshot) => {
-        const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-        setProgress(progress);
-      },
-      (error) => {
-        setUploading(false);
-        toast({
-          variant: 'destructive',
-          title: 'Upload Failed',
-          description: error.message,
-        });
-      },
-      () => {
-        getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
-          setUploading(false);
-          setFileUrl(downloadURL);
-          onUpload(downloadURL);
-          toast({
-            title: 'Upload Successful',
-            description: 'Your file has been uploaded.',
-          });
-        });
+    try {
+      if (!currentUser) {
+        const userCredential = await signInAnonymously(auth);
+        currentUser = userCredential.user;
       }
-    );
+
+      if (!currentUser) {
+        throw new Error('Could not authenticate user for upload.');
+      }
+
+      const uid = currentUser.uid;
+      const storage = getStorage();
+      // Replace {uid} and construct a unique filename
+      const finalPath = storagePath.replace('{uid}', uid);
+      const finalFileName = `${Date.now()}-${fileName}`;
+      const storageRef = ref(storage, `${finalPath}/${finalFileName}`);
+
+      const uploadTask = uploadBytesResumable(storageRef, file);
+
+      setUploading(true);
+      setFileUrl(null);
+
+      uploadTask.on(
+        'state_changed',
+        (snapshot) => {
+          const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+          setProgress(progress);
+        },
+        (error) => {
+          setUploading(false);
+          toast({
+            variant: 'destructive',
+            title: 'Upload Failed',
+            description: error.message,
+          });
+        },
+        () => {
+          getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
+            setUploading(false);
+            setFileUrl(downloadURL);
+            onUpload(downloadURL);
+            toast({
+              title: 'Upload Successful',
+              description: 'Your file has been uploaded.',
+            });
+          });
+        }
+      );
+    } catch (error: any) {
+       toast({
+            variant: 'destructive',
+            title: 'Authentication Error',
+            description: error.message || 'You must be signed in to upload files.',
+        });
+        setUploading(false);
+    }
   };
   
   const handleClick = () => {

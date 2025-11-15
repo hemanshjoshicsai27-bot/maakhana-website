@@ -19,6 +19,7 @@
  *   - **Authorization Independence**:  The rules avoid `get()` calls to external documents for authorization checks. Admin status is checked directly via the existence of a `/roles_admin/{userId}` document.
  */
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -89,6 +90,22 @@ service cloud.firestore {
      */
     function isAdmin() {
       return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+  }
+}
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Path for chef application uploads.
+    // The {userId} should correspond to the UID of the user uploading the file.
+    // This can be an anonymous user UID.
+    match /chef-applications/{userId}/{allPaths=**} {
+      // Allow writes if the user is authenticated and the path matches their UID.
+      allow write: if request.auth != null && request.auth.uid == userId;
+
+      // Disallow reads from the client-side.
+      // Admin access should be handled via the backend/server with admin credentials.
+      allow read: if false; 
     }
   }
 }
