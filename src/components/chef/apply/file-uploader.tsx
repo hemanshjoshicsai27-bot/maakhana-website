@@ -47,7 +47,6 @@ export function FileUploader({ onUpload, storagePath, fileName, isMultiple = fal
 
       const uid = currentUser.uid;
       const storage = getStorage();
-      // Replace {uid} and construct a unique filename
       const finalPath = storagePath.replace('{uid}', uid);
       const finalFileName = `${Date.now()}-${fileName}`;
       const storageRef = ref(storage, `${finalPath}/${finalFileName}`);
@@ -87,7 +86,7 @@ export function FileUploader({ onUpload, storagePath, fileName, isMultiple = fal
        toast({
             variant: 'destructive',
             title: 'Authentication Error',
-            description: error.message || 'You must be signed in to upload files.',
+            description: error.message || 'There was a problem authenticating for the upload.',
         });
         setUploading(false);
     }

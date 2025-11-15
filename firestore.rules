@@ -85,7 +85,7 @@ service cloud.firestore {
 
     /**
      * @description Checks if the user is an admin.
-     *              Admin status is determined by the existence of a document in the /roles_admin/{userId} collection.
+     *              Admin status is determined by the existence of a document in the /roles_admin/$(request.auth.uid) collection.
      * @return true if the user is an admin, false otherwise.
      */
     function isAdmin() {
@@ -96,16 +96,9 @@ service cloud.firestore {
 
 service firebase.storage {
   match /b/{bucket}/o {
-    // Path for chef application uploads.
-    // The {userId} should correspond to the UID of the user uploading the file.
-    // This can be an anonymous user UID.
-    match /chef-applications/{userId}/{allPaths=**} {
-      // Allow writes if the user is authenticated and the path matches their UID.
-      allow write: if request.auth != null && request.auth.uid == userId;
-
-      // Disallow reads from the client-side.
-      // Admin access should be handled via the backend/server with admin credentials.
-      allow read: if false; 
+    match /chef-applications/{uid}/{allPaths=**} {
+      allow write: if request.auth != null && request.auth.uid == uid;
+      allow read: if false;
     }
   }
 }
