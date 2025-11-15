@@ -53,15 +53,12 @@ function DesktopNav() {
   return (
     <div className="flex items-center gap-6">
       <nav className="flex items-center gap-6 text-sm">
-        {navLinks.map((link) => (
-          <Link
-            key={link.name}
-            href={link.href}
+        <Link
+            href="/about"
             className="font-medium text-muted-foreground transition-colors hover:text-primary"
           >
-            {link.name}
-          </Link>
-        ))}
+            About Us
+        </Link>
       </nav>
       <Button asChild>
         <Link href="/#subscriptions">Subscribe Now</Link>
@@ -92,16 +89,13 @@ function MobileNav() {
           </SheetTitle>
         </SheetHeader>
         <div className="mt-8 flex flex-col gap-4">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
+           <Link
+              href="/about"
               className="text-lg font-medium text-muted-foreground transition-colors hover:text-primary"
               onClick={() => setOpen(false)}
             >
-              {link.name}
+              About Us
             </Link>
-          ))}
           <Button size="lg" className="mt-4" asChild>
             <Link href="/#subscriptions" onClick={() => setOpen(false)}>Subscribe Now</Link>
           </Button>

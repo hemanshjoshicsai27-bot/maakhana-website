@@ -107,6 +107,24 @@
       "description": "Office colleagues having lunch in a break room.",
       "imageUrl": "https://images.unsplash.com/photo-1583331030528-5ae1c7fb81ee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxvZmZpY2UlMjBsdW5jaHxlbnwwfHx8fDE3NjMxOTI0NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "office lunch"
+    },
+    {
+      "id": "about-hero",
+      "description": "A collage of happy mothers cooking.",
+      "imageUrl": "https://images.unsplash.com/photo-1628191011993-69070758764f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb3RoZXJzJTIwY29va2luZ3xlbnwwfHx8fDE3NjMxOTczNzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mothers cooking"
+    },
+    {
+      "id": "about-purpose",
+      "description": "A close-up shot of hands carefully preparing food.",
+      "imageUrl": "https://images.unsplash.com/photo-1554997433-8e233c02c751?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmb29kJTIwcHJlcGFyYXRpb258ZW58MHx8fHwxNzYzMDgwMzUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food preparation"
+    },
+    {
+      "id": "about-vision",
+      "description": "A warm image of a family sharing a meal.",
+      "imageUrl": "https://images.unsplash.com/photo-1606787503565-7f0931f5a8cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmYW1pbHklMjBtZWFsfGVufDB8fHx8MTc2MzE5NzM3NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "family meal"
     }
   ]
 }
