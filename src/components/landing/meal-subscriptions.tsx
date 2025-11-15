@@ -10,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from '../ui/card';
+import Link from 'next/link';
 
 export default function MealSubscriptions() {
   return (
@@ -46,9 +47,10 @@ export default function MealSubscriptions() {
                   <CardTitle className="font-headline text-xl font-semibold">{sub.name}</CardTitle>
                   <CardDescription className="mt-2">{sub.description}</CardDescription>
                 </CardContent>
-                <CardFooter className="flex items-center justify-between p-6 pt-0">
-                  <p className="font-semibold text-foreground">{sub.price}</p>
-                  <Button variant="outline">View Details</Button>
+                <CardFooter className="flex items-center justify-end p-6 pt-0">
+                  <Button asChild variant="outline">
+                     <Link href={`/subscription/${sub.id}`}>View Details</Link>
+                  </Button>
                 </CardFooter>
               </Card>
             );

@@ -30,30 +30,35 @@ export const categories = [
 
 export const subscriptions = [
   {
+    id: 'special-thali',
     name: 'Special Thali',
     imageId: 'special-thali',
     description: 'For days when you want a little something extra. A feast from home.',
     price: '₹150-₹200',
   },
   {
+    id: 'classical-comfort-thali',
     name: 'Classical Comfort Thali',
     imageId: 'classical-comfort-thali',
     description: 'Your everyday perfect meal. Balanced, wholesome, and full of love.',
     price: '₹120-₹150',
   },
   {
+    id: 'gentle-thali',
     name: 'Gentle Thali',
     imageId: 'gentle-thali',
     description: 'Light on the stomach, high on comfort. Perfect for easy digestion.',
     price: '₹100-₹130',
   },
   {
+    id: 'rice-combo',
     name: 'Rice Combo',
     imageId: 'rice-combo',
     description: 'A simple, fulfilling meal with our flavorful rice and a side of curry.',
     price: '₹80-₹100',
   },
   {
+    id: 'mini-meals',
     name: 'Mini Meals',
     imageId: 'mini-meals',
     description: 'A smaller portion for a lighter appetite, without compromising on taste.',
@@ -135,3 +140,10 @@ export const categoryData: Record<string, { heroImageId: string; thalis: { name:
         ],
     },
 };
+
+export const addOns = [
+  { id: 'extra-chapati', label: 'Extra Chapati (2 pcs)', price: 20 },
+  { id: 'extra-sabzi', label: 'Extra Sabzi', price: 40 },
+  { id: 'extra-rice', label: 'Extra Rice', price: 30 },
+  { id: 'raita', label: 'Raita', price: 25 },
+];
