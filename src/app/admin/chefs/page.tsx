@@ -1,5 +1,5 @@
 'use client';
-import { useCollection, useFirebase } from '@/firebase';
+import { useCollection } from 'react-firebase-hooks/firestore';
 import { useMemo } from 'react';
 import { collection, query, where } from 'firebase/firestore';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,6 +10,8 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Link from 'next/link';
 import { AlertCircle, User, Phone, MapPin } from 'lucide-react';
 import type { ChefApplication } from '@/lib/types';
+import { auth, db } from '@/lib/firebase';
+import { useAuthState } from 'react-firebase-hooks/auth';
 
 function ChefApplicationCard({ application }: { application: ChefApplication }) {
   return (
@@ -51,14 +53,15 @@ function AdminDashboardSkeleton() {
 }
 
 export default function AdminChefsPage() {
-  const { firestore, user, isUserLoading } = useFirebase();
+  const [user, isUserLoading] = useAuthState(auth);
 
   const applicationsQuery = useMemo(() => {
-    if (!firestore) return null;
-    return query(collection(firestore, 'chefApplications'), where('status', '==', 'pending'));
-  }, [firestore]);
+    if (!db) return undefined;
+    return query(collection(db, 'chefApplications'), where('status', '==', 'pending'));
+  }, []);
 
-  const { data: applications, isLoading, error } = useCollection<ChefApplication>(applicationsQuery);
+  const [applicationsSnapshot, isLoading, error] = useCollection(applicationsQuery);
+  const applications = applicationsSnapshot?.docs.map(doc => ({ id: doc.id, ...doc.data() })) as ChefApplication[];
 
   if (isUserLoading || isLoading) {
     return <AdminDashboardSkeleton />;

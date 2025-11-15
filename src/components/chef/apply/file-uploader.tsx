@@ -1,13 +1,14 @@
 'use client';
 import { useState, useRef } from 'react';
-import { useAuth } from '@/firebase';
-import { getStorage, ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
-import { getAuth, signInAnonymously } from 'firebase/auth';
+import { auth, storage } from '@/lib/firebase';
+import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
+import { signInAnonymously } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { UploadCloud, CheckCircle, File as FileIcon } from 'lucide-react';
 import Image from 'next/image';
+import { useAuthState } from 'react-firebase-hooks/auth';
 
 interface FileUploaderProps {
   onUpload: (url: string) => void;
@@ -17,7 +18,7 @@ interface FileUploaderProps {
 }
 
 export function FileUploader({ onUpload, storagePath, fileName, isMultiple = false }: FileUploaderProps) {
-  const { user } = useAuth();
+  const [user] = useAuthState(auth);
   const { toast } = useToast();
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -32,8 +33,7 @@ export function FileUploader({ onUpload, storagePath, fileName, isMultiple = fal
   };
 
   const uploadFile = async (file: File) => {
-    const auth = getAuth();
-    let currentUser = auth.currentUser;
+    let currentUser = user;
 
     try {
       // Sign in anonymously if the user is not authenticated
@@ -51,7 +51,6 @@ export function FileUploader({ onUpload, storagePath, fileName, isMultiple = fal
       }
 
       const uid = currentUser.uid;
-      const storage = getStorage();
       const finalPath = storagePath.replace('{uid}', uid);
       const finalFileName = `${Date.now()}-${fileName}`;
       const storageRef = ref(storage, `${finalPath}/${finalFileName}`);

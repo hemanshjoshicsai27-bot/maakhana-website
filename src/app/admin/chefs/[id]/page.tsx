@@ -1,8 +1,7 @@
 'use client';
 import { useParams } from 'next/navigation';
-import { useDoc, updateDocumentNonBlocking } from '@/firebase';
-import { useMemo, useState } from 'react';
-import { doc, serverTimestamp } from 'firebase/firestore';
+import { useEffect, useMemo, useState } from 'react';
+import { doc, updateDoc, serverTimestamp, getDoc, getFirestore } from 'firebase/firestore';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -15,7 +14,8 @@ import { Slider } from '@/components/ui/slider';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { useAuth } from '@/firebase';
+import { auth, db } from '@/lib/firebase';
+import { useAuthState } from 'react-firebase-hooks/auth';
 
 function ReviewScore({ name, value, onValueChange }: { name: string, value: number, onValueChange: (val: number) => void}) {
     return (
@@ -29,9 +29,12 @@ function ReviewScore({ name, value, onValueChange }: { name: string, value: numb
 export default function ReviewChefPage() {
     const params = useParams();
     const { id } = params;
-    const { firestore } = useFirebase();
-    const { user } = useAuth();
+    const [user] = useAuthState(auth);
     const { toast } = useToast();
+
+    const [application, setApplication] = useState<ChefApplication | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState<Error | null>(null);
 
     const [scores, setScores] = useState({
         cleanliness: 20,
@@ -44,11 +47,30 @@ export default function ReviewChefPage() {
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const docRef = useMemo(() => {
-        if (!firestore || typeof id !== 'string') return null;
-        return doc(firestore, 'chefApplications', id);
-    }, [firestore, id]);
+        if (!db || typeof id !== 'string') return null;
+        return doc(db, 'chefApplications', id);
+    }, [id]);
 
-    const { data: application, isLoading, error } = useDoc<ChefApplication>(docRef);
+    useEffect(() => {
+        if (!docRef) return;
+        const fetchDoc = async () => {
+            setIsLoading(true);
+            try {
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                    setApplication({ id: docSnap.id, ...docSnap.data() } as ChefApplication);
+                } else {
+                    setError(new Error('Application not found.'));
+                }
+            } catch (e: any) {
+                setError(e);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+        fetchDoc();
+    }, [docRef]);
+
 
     const handleScoreChange = (name: keyof typeof scores, value: number) => {
         setScores(prev => ({ ...prev, [name]: value }));
@@ -67,8 +89,11 @@ export default function ReviewChefPage() {
         };
 
         try {
-            updateDocumentNonBlocking(docRef, { status, review: reviewData });
+            await updateDoc(docRef, { status, review: reviewData });
             toast({ title: 'Success', description: `Application status updated to ${status}.` });
+            if (application) {
+                setApplication(prev => prev ? { ...prev, status } : null);
+            }
         } catch (e: any) {
              toast({ variant: 'destructive', title: 'Error', description: e.message });
         } finally {
