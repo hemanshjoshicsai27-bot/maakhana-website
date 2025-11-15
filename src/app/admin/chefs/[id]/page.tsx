@@ -1,6 +1,6 @@
 'use client';
 import { useParams } from 'next/navigation';
-import { useDoc, useFirebase, updateDocumentNonBlocking } from '@/firebase';
+import { useDoc, updateDocumentNonBlocking } from '@/firebase';
 import { useMemo, useState } from 'react';
 import { doc, serverTimestamp } from 'firebase/firestore';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -15,6 +15,7 @@ import { Slider } from '@/components/ui/slider';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/firebase';
 
 function ReviewScore({ name, value, onValueChange }: { name: string, value: number, onValueChange: (val: number) => void}) {
     return (
@@ -28,7 +29,8 @@ function ReviewScore({ name, value, onValueChange }: { name: string, value: numb
 export default function ReviewChefPage() {
     const params = useParams();
     const { id } = params;
-    const { firestore, user } = useFirebase();
+    const { firestore } = useFirebase();
+    const { user } = useAuth();
     const { toast } = useToast();
 
     const [scores, setScores] = useState({
