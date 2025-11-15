@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { Button } from './ui/button';
 import { MaakhanaLogo } from './icons';
-import { navLinks } from '@/lib/data';
 import {
   Sheet,
   SheetContent,
@@ -59,6 +58,12 @@ function DesktopNav() {
           >
             About Us
         </Link>
+        <Link
+            href="/become-chef"
+            className="font-medium text-muted-foreground transition-colors hover:text-primary"
+          >
+            Become a Maakhana
+        </Link>
       </nav>
       <Button asChild>
         <Link href="/#subscriptions">Subscribe Now</Link>
@@ -96,6 +101,13 @@ function MobileNav() {
             >
               About Us
             </Link>
+             <Link
+              href="/become-chef"
+              className="text-lg font-medium text-muted-foreground transition-colors hover:text-primary"
+              onClick={() => setOpen(false)}
+            >
+              Become a Maakhana
+            </Link>
           <Button size="lg" className="mt-4" asChild>
             <Link href="/#subscriptions" onClick={() => setOpen(false)}>Subscribe Now</Link>
           </Button>
@@ -118,7 +130,11 @@ function SkeletonHeader() {
         <div className="h-8 w-8 rounded-full bg-muted"></div>
         <div className="h-6 w-24 rounded-md bg-muted"></div>
       </div>
-      <div className="h-8 w-20 rounded-md bg-muted"></div>
+      <div className="flex items-center gap-4">
+         <div className="h-6 w-24 rounded-md bg-muted hidden md:block"></div>
+         <div className="h-6 w-24 rounded-md bg-muted hidden md:block"></div>
+         <div className="h-8 w-28 rounded-md bg-muted"></div>
+      </div>
     </>
   );
 }
