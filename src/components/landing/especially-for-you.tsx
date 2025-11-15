@@ -43,15 +43,15 @@ export default function EspeciallyForYou() {
                       />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                     <div className="absolute bottom-0 p-6 text-white">
+                        <CardTitle className="text-3xl font-headline font-bold drop-shadow-md">
+                          {category.title}
+                        </CardTitle>
+                        <CardDescription className="text-white/90 flex items-center pt-2">
+                          View Plans <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                        </CardDescription>
+                      </div>
                   </div>
-                  <CardHeader className="absolute bottom-0 text-white">
-                    <CardTitle className="text-3xl font-headline font-bold drop-shadow-md">
-                      {category.title}
-                    </CardTitle>
-                    <CardDescription className="text-white/90 flex items-center pt-2">
-                      View Plans <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                    </CardDescription>
-                  </CardHeader>
                 </Card>
               </Link>
             );
