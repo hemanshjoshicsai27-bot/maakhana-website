@@ -58,7 +58,9 @@ export default function ConfirmationPage({
     <div className="container flex min-h-[calc(100vh-8rem)] items-center justify-center py-12">
       <Card className="w-full max-w-md">
         <CardHeader className="items-center text-center">
-          <MaakhanaLogo className="h-12 w-12 text-primary" />
+          <div className="mx-auto">
+            <MaakhanaLogo />
+          </div>
         </CardHeader>
         <CardContent className="flex flex-col items-center">
           <Suspense fallback={<ConfirmationSkeleton />}>

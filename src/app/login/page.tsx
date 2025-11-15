@@ -59,7 +59,9 @@ export default function LoginPage() {
     <div className="container flex min-h-[calc(100vh-8rem)] items-center justify-center py-12">
       <Card className="w-full max-w-lg">
         <CardHeader className="text-center">
-            <MaakhanaLogo className="mx-auto h-12 w-12 text-primary" />
+            <div className="mx-auto">
+              <MaakhanaLogo />
+            </div>
           <CardTitle className="font-headline text-2xl">Just one more step</CardTitle>
           <CardDescription>
             Let&apos;s get your details for a homely meal delivery.

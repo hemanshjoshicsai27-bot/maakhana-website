@@ -8,10 +8,7 @@ export default function Footer() {
       <div className="container mx-auto grid max-w-screen-2xl grid-cols-1 gap-8 px-4 py-12 md:grid-cols-3">
         <div className="flex flex-col items-start gap-4">
           <Link href="/" className="flex items-center gap-2">
-            <MaakhanaLogo className="h-8 w-8 text-primary" />
-            <span className="font-headline text-xl font-bold text-foreground">
-              Maakhana
-            </span>
+            <MaakhanaLogo className="h-auto" />
           </Link>
           <p className="text-muted-foreground">Homely Meals by Real Mothers.</p>
           <p className="mt-4 text-sm font-medium">Built with love in Jaipur ❤️</p>

@@ -1,21 +1,19 @@
 import type { SVGProps } from 'react';
+import Image from 'next/image';
 
-export function MaakhanaLogo(props: SVGProps<SVGSVGElement>) {
+export function MaakhanaLogo(props: SVGProps<SVGSVGElement> & { width?: number; height?: number }) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 256 256"
-      width="1em"
-      height="1em"
-      {...props}
-    >
-      <g fill="currentColor">
-        <path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24Zm0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88Z" />
-        <path d="M188 88a12 12 0 0 1-12 12h-12v56a12 12 0 0 1-24 0v-56H92v56a12 12 0 0 1-24 0V100H56a12 12 0 0 1 0-24h36V64a12 12 0 0 1 24 0v12h48V64a12 12 0 0 1 24 0v36h12a12 12 0 0 1 12 12Z" />
-      </g>
-    </svg>
+    <Image
+      src="https://storage.googleapis.com/aifirebase-7d079.appspot.com/images%2Fmaakhana-logo.png"
+      alt="Maakhana Logo"
+      width={props.width || 120}
+      height={props.height || 40}
+      className={props.className}
+      priority
+    />
   );
 }
+
 
 export function JaipurMap(props: SVGProps<SVGSVGElement>) {
   return (

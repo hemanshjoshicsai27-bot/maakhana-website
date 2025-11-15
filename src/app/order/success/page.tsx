@@ -11,7 +11,9 @@ export default function OrderSuccessPage() {
     <div className="container flex min-h-[calc(100vh-8rem)] items-center justify-center py-12">
       <Card className="w-full max-w-md">
         <CardHeader className="items-center text-center">
-          <MaakhanaLogo className="h-12 w-12 text-primary" />
+           <div className="mx-auto">
+              <MaakhanaLogo />
+            </div>
         </CardHeader>
         <CardContent className="flex flex-col items-center text-center">
           <CheckCircle2 className="h-16 w-16 text-green-500" />
